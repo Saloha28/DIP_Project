@@ -1,0 +1,166 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f7;
+    margin: 0;
+    padding: 35px 20px;
+    color: #1e293b;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #172554;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #172554;
+    font-size: 23px;
+}
+
+h3 {
+    color: #1e40af;
+}
+
+p {
+    color: #64748b;
+}
+
+.upload-section,
+.filter-section {
+    background-color: white;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+input[type="file"] {
+    padding: 12px;
+    border: 2px dashed #94a3b8;
+    border-radius: 8px;
+    width: 80%;
+    cursor: pointer;
+}
+
+.images-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.image-box {
+    background-color: white;
+    width: 450px;
+    min-height: 300px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.image-box img {
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+img[hidden],
+div[hidden] {
+    display: none;
+}
+
+select {
+    display: block;
+    width: 85%;
+    margin: 15px auto;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: white;
+}
+
+.control {
+    margin: 22px auto;
+    max-width: 500px;
+    padding: 15px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+}
+
+.control label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 80%;
+    cursor: pointer;
+}
+
+.control span {
+    display: inline-block;
+    min-width: 35px;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    margin: 8px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+#statusMessage {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .image-box {
+        width: 100%;
+    }
+
+    select {
+        width: 100%;
+    }
+
+}

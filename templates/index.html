@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Processing Studio</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Image Processing Studio</h1>
+
+        <p>Upload, process and enhance your images</p>
+
+    </header>
+
+
+    <main>
+
+        <!-- Upload -->
+
+        <section class="upload-section">
+
+            <h2>Upload Your Image</h2>
+
+            <input type="file" id="imageInput" accept=".jpg,.jpeg,.png">
+
+        </section>
+
+
+        <!-- Images -->
+
+        <section class="images-container">
+
+            <div class="image-box">
+
+                <h3>Original Image</h3>
+
+                <img id="originalPreview" hidden>
+
+                <p id="originalMessage">Upload an image to start</p>
+
+            </div>
+
+
+            <div class="image-box">
+
+                <h3>Processed Image</h3>
+
+                <img id="processedPreview" hidden>
+
+                <p id="resultMessage">Your result will appear here</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Processing -->
+
+        <section class="filter-section">
+
+            <h2>Image Processing Options</h2>
+
+            <label for="filterSelect">Choose Processing</label>
+
+            <select id="filterSelect">
+
+                <option value="">Select an option</option>
+
+                <optgroup label="Basic Processing">
+
+                    <option value="grayscale">Grayscale</option>
+                    <option value="binary">Black & White</option>
+                    <option value="brightness">Brighter / Darker</option>
+
+                </optgroup>
+
+
+                <optgroup label="Contrast and Gamma">
+
+                    <option value="contrast">Contrast Stretching</option>
+                    <option value="histogram">Histogram Equalization</option>
+                    <option value="gamma">Gamma Correction</option>
+
+                </optgroup>
+
+
+                <optgroup label="Noise and Smoothing">
+
+                    <option value="noise">Add Noise</option>
+                    <option value="median">Median Filter</option>
+                    <option value="average">Average Filter</option>
+                    <option value="gaussian">Gaussian Blur</option>
+                    <option value="butterworth_low">Butterworth Low Pass</option>
+
+                </optgroup>
+
+
+                <optgroup label="Edge Detection">
+
+                    <option value="sobel">Sobel</option>
+                    <option value="laplacian">Laplacian</option>
+
+                </optgroup>
+
+
+                <optgroup label="Frequency Filters">
+
+                    <option value="ideal_low">Ideal Low Pass</option>
+                    <option value="ideal_high">Ideal High Pass</option>
+                    <option value="gaussian_low">Gaussian Low Pass</option>
+                    <option value="gaussian_high">Gaussian High Pass</option>
+                    <option value="butterworth_high">Butterworth High Pass</option>
+                    <option value="sharpen">Butterworth Sharpening</option>
+
+                </optgroup>
+
+
+                <optgroup label="Segmentation">
+
+                    <option value="segmentation">Edge Based Segmentation</option>
+                    <option value="hole_filling">Hole Filling</option>
+                    <option value="knn">KNN Color Segmentation</option>
+
+                </optgroup>
+
+            </select>
+
+
+            <!-- Brightness -->
+
+            <div class="control" id="brightnessControl" hidden>
+
+                <label for="brightnessSlider">Brightness</label>
+
+                <input type="range" id="brightnessSlider"
+                       min="-100" max="100" value="0">
+
+                <span id="brightnessValue">0</span>
+
+            </div>
+
+
+            <!-- Threshold -->
+
+            <div class="control" id="thresholdControl" hidden>
+
+                <label for="thresholdSlider">Threshold</label>
+
+                <input type="range" id="thresholdSlider"
+                       min="0" max="255" value="128">
+
+                <span id="thresholdValue">128</span>
+
+            </div>
+
+
+            <!-- Gamma -->
+
+            <div class="control" id="gammaControl" hidden>
+
+                <label for="gammaSlider">Gamma</label>
+
+                <input type="range" id="gammaSlider"
+                       min="0.1" max="3" step="0.1" value="1">
+
+                <span id="gammaValue">1</span>
+
+            </div>
+
+
+            <!-- Filter Size -->
+
+            <div class="control" id="sizeControl" hidden>
+
+                <label for="sizeSlider">Filter Size</label>
+
+                <input type="range" id="sizeSlider"
+                       min="3" max="9" step="2" value="3">
+
+                <span id="sizeValue">3</span>
+
+            </div>
+
+
+            <!-- Frequency Cutoff -->
+
+            <div class="control" id="cutoffControl" hidden>
+
+                <label for="cutoffSlider">Frequency Cutoff</label>
+
+                <input type="range" id="cutoffSlider"
+                       min="5" max="100" value="30">
+
+                <span id="cutoffValue">30</span>
+
+            </div>
+
+
+            <!-- Noise Amount -->
+
+            <div class="control" id="noiseControl" hidden>
+
+                <label for="noiseSlider">Noise Amount</label>
+
+                <input type="range" id="noiseSlider"
+                       min="5" max="80" value="25">
+
+                <span id="noiseValue">25</span>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button id="applyButton">Apply Filter</button>
+
+                <button id="downloadButton" disabled>
+                    Download Result
+                </button>
+
+            </div>
+
+            <p id="statusMessage">Ready to process your image</p>
+
+        </section>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

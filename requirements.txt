@@ -3,3 +3,4 @@ Flask
 numpy
 Pillow
 livereload
+gunicorn
